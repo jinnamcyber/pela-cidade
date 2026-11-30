@@ -473,20 +473,20 @@ const HUNT=[
  ['Virem à direita na Rua de Cima e continuem até ao fim da rua. O tesouro está no museu!','在 Rua de Cima 向右轉，走到盡頭。寶物在博物館！']
 ];
 const TALK=[
- ['Lucas','Ufa! Ainda bem que hoje é sexta-feira.','呼！幸好今天是星期五。'],
- ['Inês','É verdade! O que vais fazer este fim de semana?','是啊！這個週末你做甚麼？'],
- ['Lucas','O meu primo chega hoje a Macau. Quero ir a Coloane com ele. O que achas?','我表哥今天到澳門。我想和他去路環。你覺得呢？'],
- ['Inês','Acho uma ótima ideia! Coloane é um sítio muito bonito.','我覺得這主意很好！路環是個很美的地方。'],
- ['Lucas','Queres vir também?','你也想來嗎？'],
- ['Inês','Não posso. Tenho um trabalho para fazer.','不行。我有功課要做。'],
- ['Lucas','Que pena! Como é que vamos para lá? De táxi?','真可惜！我們怎樣去？坐的士嗎？'],
- ['Inês','Não. Apanhem o autocarro. É mais barato.','不。你們坐巴士吧，比較便宜。'],
- ['Lucas','A que horas devemos sair?','我們應該幾點出發？'],
- ['Inês','Saiam de casa às nove. Vão à praia de Hac Sá e almocem na vila.','九點出門。去黑沙海灘，在市區小村吃午飯。'],
- ['Lucas','É difícil encontrar o caminho?','路難找嗎？'],
- ['Inês','Claro que não! Sigam as indicações. Levem água e um chapéu.','當然不！跟着指示牌走。帶水和帽子。'],
- ['Lucas','Ótimo! Agora estou cheio de fome. Vamos almoçar?','好極了！我現在很餓。我們去吃午飯好嗎？'],
- ['Inês','Vamos embora!','走吧！']
+ ['Hélder','Ufa! Ainda bem que hoje é sexta-feira.','呼！幸好今天是星期五。'],
+ ['Sara','É verdade! O que vais fazer este fim de semana?','是啊！這個週末你做甚麼？'],
+ ['Hélder','O meu pai quer visitar a Torre de Macau no domingo. Vou com ele. O que achas?','我爸爸想在星期日去旅遊塔。我和他一起去。你覺得呢？'],
+ ['Sara','Acho uma ótima ideia! A vista é muito bonita.','我覺得這主意很好！景色很美。'],
+ ['Hélder','Queres vir também?','你也想來嗎？'],
+ ['Sara','Não posso. Tenho de ajudar a minha mãe em casa.','不行。我要在家幫媽媽。'],
+ ['Hélder','Que pena! Como é que vamos para lá? A pé?','真可惜！我們怎樣去？走路嗎？'],
+ ['Sara','Não. Vão de táxi. É mais rápido.','不。你們坐的士吧，比較快。'],
+ ['Hélder','A que horas devemos sair?','我們應該幾點出發？'],
+ ['Sara','Saiam de casa às dez. Subam à torre e almocem lá perto.','十點出門。上塔看看，在附近吃午飯。'],
+ ['Hélder','É difícil chegar lá?','去那裏難嗎？'],
+ ['Sara','Claro que não! O motorista conhece o caminho. Levem um casaco.','當然不！司機認識路。帶一件外套。'],
+ ['Hélder','Ótimo! Agora estou cheio de fome. Vamos almoçar?','好極了！我現在很餓。我們去吃午飯好嗎？'],
+ ['Sara','Vamos embora!','走吧！']
 ];
 const talkHTML=(from,to,withZh)=>`<ol class="talk" start="${from+1}">${TALK.slice(from,to).map(([who,pt,zh])=>`<li><b>${who}</b><span>${pt}${withZh?`<span class="zh" lang="zh-Hant">${zh}</span>`:''}</span></li>`).join('')}</ol>`;
 const huntHTML=withZh=>`<ol class="hunt">${HUNT.map(([pt,zh])=>`<li><span>${pt}${withZh?`<span class="zh" lang="zh-Hant">${zh}</span>`:''}</span></li>`).join('')}</ol>`;
@@ -517,8 +517,8 @@ const topics=[
  learn:()=>[{type:'metro',title:'O mapa do metro'}],
  qs:[
   type('m3','Do Museu ao Cinema (você): «___ a Linha Azul no Museu.» (apanhar)','由博物館出發（você）：乘搭藍線。','Apanhe','«Apanhar» na forma de «você» é «apanhe».','apanhar 的 você 命令式：apanhe。',{ctx:'metro'}),
-  mc('m1','Estás na Escola e queres ir à Biblioteca. Onde mudas de linha?','由學校去圖書館，在哪裏轉線？','Na Praça Central.',['No Jardim.','No Mercado.','Na Praça Central.'],'Vais pela Linha Verde e mudas para a Linha Azul na Praça Central.','先坐綠線，在 Praça Central 轉藍線。',{ctx:'metro'}),
-  mc('m2','Da Escola até ao Cais, quantas vezes mudas de linha?','由學校到碼頭要轉幾次線？','Duas vezes.',['Duas vezes.','Uma vez.','Três vezes.'],'Mudas na Praça Central e depois no Jardim.','在 Praça Central 和 Jardim 各轉一次。',{ctx:'metro'}),
+  mc('m1','Estás no Liceu e queres ir à Biblioteca. Onde mudas de linha?','由 Liceu 去圖書館，在哪裏轉線？','Na Praça Central.',['No Lago.','No Mercado.','Na Praça Central.'],'Vais pela Linha Verde e mudas para a Linha Azul na Praça Central.','先坐綠線，在 Praça Central 轉藍線。',{ctx:'metro'}),
+  mc('m2','Do Liceu até ao Cais, quantas vezes mudas de linha?','由 Liceu 到碼頭要轉幾次線？','Duas vezes.',['Duas vezes.','Uma vez.','Três vezes.'],'Mudas na Praça Central e depois no Lago.','在 Praça Central 和 Lago 各轉一次。',{ctx:'metro'}),
   type('m4','Agora chegas ao teu destino (você): «___ na estação do Cinema.» (sair)','到目的地了（você）：在電影院站下車。','Saia','«Sair» na forma de «você» é «saia».','sair 的 você 命令式：saia。',{ctx:'metro'})]},
 
 {key:'imperativo',short:'Imperativo',title:'Dar ordens e conselhos',titleZh:'命令式：指示和建議',minutes:15,mix:2,
@@ -539,12 +539,12 @@ const topics=[
   {title:'Os quatro especiais',html:`<div class="narrow big-table">${verbTable([['ser','sê','sejas','seja','sejam'],['estar','está','estejas','esteja','estejam'],['ir','vai','vás','vá','vão'],['dar','dá','dês','dê','deem']],'Verbos irregulares ser, estar, ir e dar')}<p class="after">Exemplos: <b>Não vás</b> sozinho. · <b>Dê</b> um passeio. · <b>Estejam</b> atentos.</p><span class="zh" lang="zh-Hant">不要一個人去。請散散步。你們要留心。</span></div>`},
   {title:'Dar conselhos',html:`<div class="tablewrap big-table"><table><thead><tr><th>Conselho</th><th>a um amigo (tu)</th><th>a um senhor (você)</th></tr></thead><tbody>${[['levantar-se cedo','早點起床','Levanta-te cedo.','Levante-se cedo.'],['beber água','喝水','Bebe água.','Beba água.'],['levar um mapa','帶地圖','Leva um mapa.','Leve um mapa.'],['não ir tarde','不要太晚去','Não vás tarde.','Não vá tarde.']].map(([c,z,a,b])=>`<tr><th scope="row">${c}<span class="zh" lang="zh-Hant">${z}</span></th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`}],
  qs:[
-  mc('i2','Falas com uma visitante que não conheces. «___ até à praça.» (ir)','對不認識的遊客說：走到廣場。','Vá',['Vás','Vai','Vá'],'Com uma pessoa que não conheces, usa a forma de «você»: «vá».','對陌生人用 você 的形式 vá。'),
+  mc('i2','Falas com uma visitante que não conheces. «___ ao posto de turismo.» (ir)','對不認識的遊客說：去旅遊諮詢處。','Vá',['Vás','Vai','Vá'],'Com uma pessoa que não conheces, usa a forma de «você»: «vá».','對陌生人用 você 的形式 vá。'),
   mc('g1','Aconselha um amigo a levantar-se cedo.','建議朋友早點起床。','Levanta-te cedo.',['Levante-se cedo.','Levanta-te cedo.','Levantas-te cedo.'],'Com um amigo, usa «tu»: «Levanta-te cedo.»','對朋友用 tu：Levanta-te cedo。'),
-  type('i3','Falas com um amigo. «Não ___ impaciente.» (ser)','對朋友說：不要不耐煩。','sejas','No negativo, com «tu», o verbo «ser» fica «não sejas».','tu 的否定式：não sejas。'),
+  type('i3','Falas com um amigo. «Não ___ preguiçoso!» (ser)','對朋友說：不要懶惰。','sejas','No negativo, com «tu», o verbo «ser» fica «não sejas».','tu 的否定式：não sejas。'),
   mc('i4','Falas com dois colegas. «___ atentos ao trânsito!» (estar)','對兩個同學說：留意交通！','Estejam',['Esteja','Estão','Estejam'],'São duas pessoas. A forma de «vocês» é «estejam».','兩個人用 vocês 的形式 estejam。'),
   type('i7','Falas com um amigo. «Não ___ o teu número a estranhos.» (dar)','對朋友說：不要把電話號碼給陌生人。','dês','No negativo, com «tu», o verbo «dar» fica «não dês».','tu 的否定式：não dês。'),
-  type('i6','Está a chover. Falas com um amigo. «Não ___ de bicicleta!» (ir)','下雨了，叫朋友不要騎單車去。','vás','No negativo, com «tu», o verbo «ir» fica «não vás».','tu 的否定式：não vás。'),
+  type('i6','Está muito vento. Falas com um amigo. «Não ___ de bicicleta!» (ir)','風很大，叫朋友不要騎單車去。','vás','No negativo, com «tu», o verbo «ir» fica «não vás».','tu 的否定式：não vás。'),
   type('g2','Dá o mesmo conselho a um senhor. «Bebe água.» → «___ água.»','把同一個建議說給一位先生聽。','Beba','«Beber» é um verbo em -er: na forma de «você» fica «beba».','-er 動詞的 você 形式用 -a：beba。')]},
 
 {key:'pedidos',short:'Pedidos',title:'Da pergunta ao pedido',titleZh:'把問句改成禮貌請求',minutes:8,mix:1,
@@ -552,12 +552,12 @@ const topics=[
  zh:'把問句變成請求：用命令式，代詞用連字號接在動詞後面，再加 por favor。',
  alt:'Um aluno entrega um mapa dobrado a uma colega.',
  examples:[
-  ex('Pergunta → pedido',['Dás-me o mapa?','Dá-me o mapa, por favor.'],'你給我地圖好嗎？請把地圖給我。'),
+  ex('Pergunta → pedido',['Dás-me um copo de água?','Dá-me um copo de água, por favor.'],'你給我一杯水好嗎？請給我一杯水。'),
   ex('Pergunta → pedido',['Dizes-me as horas?','Diz-me as horas, por favor.'],'你告訴我時間好嗎？請告訴我時間。'),
   ex('Pergunta → pedido',['Mostras-me a cidade?','Mostra-me a cidade, por favor.'],'你帶我看看這城市好嗎？請帶我看看這城市。')],
  learn:t=>[
   {title:'Da pergunta ao pedido',html:examplesHTML(t.examples)+'<p class="after">Tira o <b>-s</b> do «tu» e mantém o pronome: dás-me → <b>dá-me</b>. Com «dizer»: dizes-me → <b>diz-me</b>.</p><span class="zh" lang="zh-Hant">去掉 tu 動詞尾的 -s，保留代詞（dizes 變 diz）。</span>'},
-  {title:'Onde fica o pronome?',html:`<div class="cards two"><div class="card"><b>Sim ✓</b><span class="formula">verbo - pronome</span><span class="model">Traz-me o mapa.</span><span class="zh" lang="zh-Hant">把地圖帶給我。</span></div><div class="card"><b>Não ✗</b><span class="formula">não + pronome + verbo</span><span class="model">Não me tragas o mapa.</span><span class="zh" lang="zh-Hant">不要把地圖帶給我。</span></div></div>`+tiles([['me','給我'],['te','給你'],['lhe','給他／她／您'],['nos','給我們'],['lhes','給他們／你們']],'small')}],
+  {title:'Onde fica o pronome?',html:`<div class="cards two"><div class="card"><b>Sim ✓</b><span class="formula">verbo - pronome</span><span class="model">Traz-me a água.</span><span class="zh" lang="zh-Hant">把水帶給我。</span></div><div class="card"><b>Não ✗</b><span class="formula">não + pronome + verbo</span><span class="model">Não me tragas a água.</span><span class="zh" lang="zh-Hant">不要把水帶給我。</span></div></div>`+tiles([['me','給我'],['te','給你'],['lhe','給他／她／您'],['nos','給我們'],['lhes','給他們／你們']],'small')}],
  qs:[
   mc('p6','«Dizes-me as horas?» Qual é o pedido correto?','哪一句請求正確？','Diz-me as horas, por favor.',['Dizes-me as horas, por favor.','Me diz as horas, por favor.','Diz-me as horas, por favor.'],'No pedido, usa o imperativo «diz» e põe «me» depois do verbo.','用命令式 diz，代詞 me 放在後面。'),
   type('p2','Faz o pedido (tu). «Trazes-me a mochila?» → «___ a mochila, por favor.»','把問句改成請求。','Traz-me','«Traz» é a forma de «tu». Depois juntas «me» com um hífen.','tu 的命令式 traz，再接 -me。'),
@@ -572,21 +572,21 @@ const topics=[
  qs:[
   mc('t1','Quantas vezes param antes de chegar ao museu?','到博物館前停了幾次？','Três vezes.',['Duas vezes.','Cinco vezes.','Três vezes.'],'Param no mercado, no café e nos correios.','在市場、咖啡店和郵局停下。',{ctx:'hunt'}),
   mc('t3','Depois do café, para que lado viram?','離開咖啡店後向哪邊轉？','À esquerda.',['À direita.','À esquerda.','Para trás.'],'A instrução é «Virem à esquerda na Rua do Sol».','指示是在 Rua do Sol 向左轉。',{ctx:'hunt'}),
-  mc('t2','Que objetos levam para o museu?','帶甚麼東西去博物館？','Uma maçã, uma garrafa de água e um postal.',['Uma maçã, uma garrafa de água e um postal.','Uma maçã, um mapa e um postal.','Um pão, uma garrafa de água e um postal.'],'Compram a maçã e o postal e pedem a água.','蘋果、一瓶水和明信片。',{ctx:'hunt'}),
+  mc('t2','Que objetos levam para o museu?','帶甚麼東西去博物館？','Uma maçã, uma garrafa de água e um postal.',['Uma maçã, uma garrafa de água e um postal.','Uma maçã, um livro e um postal.','Um pão, uma garrafa de água e um postal.'],'Compram a maçã e o postal e pedem a água.','蘋果、一瓶水和明信片。',{ctx:'hunt'}),
   sort('t4','Toquem nos lugares pela ordem do percurso.','按路線次序點選地點。',['o mercado','o café','os correios','o museu'],'É a ordem das instruções 1, 3, 5 e 7.','按指示 1、3、5、7 的次序。',{ctx:'hunt'})]},
 
-{key:'dialogo',short:'Diálogo',title:'Um fim de semana em Coloane',titleZh:'對話理解：週末去路環',minutes:11,mix:0,
- lead:'Leiam o diálogo. Descubram com quem vai o Lucas, como vão, a que horas saem e os conselhos da Inês.',
+{key:'dialogo',short:'Diálogo',title:'Um domingo na Torre de Macau',titleZh:'對話理解：週末去澳門旅遊塔',minutes:11,mix:0,
+ lead:'Leiam o diálogo. Descubram com quem vai o Hélder, como vão, a que horas saem e os conselhos da Sara.',
  zh:'閱讀對話。找出同行者、交通方式、出發時間和朋友的建議。',
  alt:'Alunos a caminho de um jardim convidam um colega a ir com eles.',
  learn:()=>[{title:'O diálogo · parte 1',html:talkHTML(0,7,true)},{title:'O diálogo · parte 2',html:talkHTML(7,14,true)}],
  qs:[
-  mc('c1','Com quem vai o Lucas a Coloane?','Lucas 和誰去路環？','Com o primo.',['Com a Inês.','Com a professora.','Com o primo.'],'O Lucas diz: «Quero ir a Coloane com ele.» É o primo.','和表哥去。',{ctx:'talk1'}),
-  mc('c6','Qual é a pergunta para a resposta «Porque tem um trabalho para fazer.»?','哪一個問題配這個答案？','Porque é que a Inês não vai?',['Quando é que a Inês chega?','Porque é que a Inês não vai?','Com quem vai o Lucas?'],'«Porque é que…?» pergunta a razão.','Porque é que 用來問原因。',{ctx:'talk1'}),
-  mc('c2','Como vão para Coloane?','他們怎樣去路環？','De autocarro.',['De táxi.','A pé.','De autocarro.'],'A Inês diz: «Apanhem o autocarro.»','坐巴士。',{ctx:'talk2'}),
-  mc('c3','A que horas saem de casa?','幾點出門？','Às nove.',['Às nove.','Às sete.','Ao meio-dia.'],'A Inês diz: «Saiam de casa às nove.»','九點。',{ctx:'talk2'}),
-  mc('c4','Que conselho dá a Inês?','Inês 給了甚麼建議？','Levar água e um chapéu.',['Alugar um carro.','Levar água e um chapéu.','Ficar em casa.'],'A Inês diz: «Levem água e um chapéu.»','帶水和帽子。',{ctx:'talk2'}),
-  sort('c5','Ponham o resumo por ordem. Toquem nas frases.','按次序點選句子，組成撮要。',['Hoje é sexta-feira.','O primo do Lucas chega a Macau.','A Inês não pode ir.','Os dois vão almoçar.'],'É a ordem em que aparecem no diálogo.','按對話中出現的次序。',{ctx:'talk'})]},
+  mc('c1','Com quem vai o Hélder à torre?','Hélder 和誰去旅遊塔？','Com o pai.',['Com a Sara.','Com a mãe.','Com o pai.'],'O Hélder diz: «Vou com ele.» É o pai.','和爸爸去。',{ctx:'talk1'}),
+  mc('c6','Qual é a pergunta para a resposta «Porque tem de ajudar a mãe.»?','哪一個問題配這個答案？','Porque é que a Sara não vai?',['Quando é que a Sara chega?','Porque é que a Sara não vai?','Com quem vai o Hélder?'],'«Porque é que…?» pergunta a razão.','Porque é que 用來問原因。',{ctx:'talk1'}),
+  mc('c2','Como vão para a torre?','他們怎樣去旅遊塔？','De táxi.',['De metro.','A pé.','De táxi.'],'A Sara diz: «Vão de táxi.»','坐的士。',{ctx:'talk2'}),
+  mc('c3','A que horas saem de casa?','幾點出門？','Às dez.',['Às dez.','Às sete.','Ao meio-dia.'],'A Sara diz: «Saiam de casa às dez.»','十點。',{ctx:'talk2'}),
+  mc('c4','Que conselho dá a Sara?','Sara 給了甚麼建議？','Levar um casaco.',['Alugar um carro.','Levar um casaco.','Ficar em casa.'],'A Sara diz: «Levem um casaco.»','帶一件外套。',{ctx:'talk2'}),
+  sort('c5','Ponham o resumo por ordem. Toquem nas frases.','按次序點選句子，組成撮要。',['Hoje é sexta-feira.','O Hélder fala do passeio com o pai.','A Sara não pode ir.','Os dois vão almoçar.'],'É a ordem em que aparecem no diálogo.','按對話中出現的次序。',{ctx:'talk'})]},
 
 {key:'expressoes',short:'Expressões',title:'Como reagir',titleZh:'日常對話用語',minutes:5,mix:1,
  lead:'Numa conversa, estas expressões mostram o que sentes. Escolhe a resposta que combina com a situação.',
@@ -597,22 +597,22 @@ const topics=[
   mc('e1','— Hoje não há trabalhos de casa!<br>— ___','今天沒有家課！','Ainda bem!',['Que pena!','Ainda bem!','Claro que não!'],'É uma boa notícia: «Ainda bem!»','好消息用 Ainda bem。'),
   mc('e2','— Vamos ao cinema no sábado?<br>— ___','星期六去看電影好嗎？','Acho uma ótima ideia!',['Acho uma ótima ideia!','E depois?','Que pena!'],'Aceitas o convite com alegria.','高興地接受邀請。'),
   mc('e3','— Não posso ir à tua festa.<br>— ___','我不能來你的派對。','Que pena!',['Ainda bem!','Vamos embora!','Que pena!'],'É uma má notícia: «Que pena!»','壞消息用 Que pena。'),
-  mc('e5','— É difícil encontrar o museu?<br>— ___','博物館難找嗎？','Claro que não! É muito fácil.',['Ainda bem! É muito longe.','Claro que não! É muito fácil.','Que pena! É muito perto.'],'«Claro que não!» diz que não é difícil.','Claro que não 表示一點也不難。'),
-  mc('e4','— São oito horas e o autocarro está a chegar!<br>— ___','八點了，巴士快到了！','Vamos embora!',['Que pena!','Claro que não!','Vamos embora!'],'Têm de sair já: «Vamos embora!»','要馬上走了。')]},
+  mc('e5','— Estás zangado?<br>— ___','你生氣嗎？','Claro que não! Está tudo bem.',['Ainda bem! Estou muito zangado.','Claro que não! Está tudo bem.','Que pena! Está tudo bem.'],'«Claro que não!» diz que não estás zangado.','Claro que não 表示完全沒有。'),
+  mc('e4','— A loja já vai fechar!<br>— ___','商店快關門了！','Vamos embora!',['Que pena!','Claro que não!','Vamos embora!'],'Têm de sair já: «Vamos embora!»','要馬上走了。')]},
 
 {key:'publicidade',short:'Publicidade',title:'Perceber anúncios',titleZh:'看懂廣告標語',minutes:5,mix:1,
  lead:'Num anúncio, o imperativo convida o leitor a agir. Uma palavra-pista mostra qual é o produto ou serviço.',
  zh:'廣告常用命令式呼籲讀者行動。找出提示詞，就知道廣告在推銷甚麼。',
  alt:'Uma pasteleira oferece um pastel de nata a uma aluna à porta da loja.',
  examples:[
-  ex('Ginásio',['Treine com um instrutor e ganhe força!'],'跟教練訓練，增強體力！','Pistas: «treine» e «força».'),
-  ex('Agência de viagens',['Reserve as suas férias à beira-mar.'],'預訂您的海邊假期。','Pistas: «reserve» e «férias».'),
+  ex('Ginásio',['Ganhe músculos com a ajuda de um instrutor!'],'在教練幫助下鍛鍊肌肉！','Pistas: «músculos» e «instrutor».'),
+  ex('Agência de viagens',['Passe as férias numa ilha!'],'到海島度假吧！','Pistas: «férias» e «ilha».'),
   ex('Turismo local',['Visite Macau a pé!'],'步行遊澳門！','Pistas: «visite» e «Macau».')],
  learn:t=>[{title:'Encontra a pista',html:`<p class="threesteps"><b>1</b> o verbo no imperativo · <b>2</b> a palavra-pista · <b>3</b> o produto ou serviço</p><span class="zh" lang="zh-Hant">先找命令式動詞，再找提示詞，最後判斷產品或服務。</span>`+examplesHTML(t.examples)}],
  qs:[
   mc('a1','«Prove os nossos pastéis de nata! Leve uma caixa para casa!» O que anuncia?','這是甚麼廣告？','Uma pastelaria.',['Uma pastelaria.','Um ginásio.','Uma escola de línguas.'],'As pistas são «prove» e «pastéis de nata».','提示詞：品嚐、葡撻。'),
   mc('a2','«Escolha a sua casa. Peça uma simulação de crédito.» Quem anuncia?','誰在賣廣告？','Um banco.',['Um ginásio.','Uma escola de condução.','Um banco.'],'«Crédito» é a pista: o banco empresta dinheiro para a casa.','提示詞 crédito（貸款），所以是銀行。'),
-  mc('a6','«Reserve o seu voo para Lisboa!» O que anuncia?','這是甚麼廣告？','Uma companhia aérea.',['Um restaurante.','Uma companhia aérea.','Uma loja de roupa.'],'A pista é «voo».','提示詞 voo（航班）。'),
+  mc('a6','«Viaje de avião até Londres em poucas horas!» O que anuncia?','這是甚麼廣告？','Uma companhia aérea.',['Um restaurante.','Uma companhia aérea.','Uma loja de roupa.'],'A pista é «avião».','提示詞 avião（飛機）。'),
   mc('a7','«Faça as compras hoje e pague no fim do mês.» O que anuncia?','這是甚麼廣告？','Um cartão de crédito.',['Um cartão de crédito.','Uma escola de línguas.','Um ginásio.'],'Pagas mais tarde: é um cartão de crédito.','先買後付，是信用卡。')]}
 ];
 const REVIEW_MINUTES=5;
@@ -787,7 +787,7 @@ function mapScreen(){
  </section>`;
 }
 function metroScreen(){
- return `<section class="slide sheet metroslide learnslide"><div class="metromain"><div class="kicker">Metro · mapa de treino (inventado)</div><h2 tabindex="-1">Partes da Escola. Para onde vais?</h2><div class="metromap" id="metroMap"></div></div>
+ return `<section class="slide sheet metroslide learnslide"><div class="metromain"><div class="kicker">Metro · mapa de treino (inventado)</div><h2 tabindex="-1">Partes do Liceu. Para onde vais?</h2><div class="metromap" id="metroMap"></div></div>
   <div class="metroside">${tiles([['apanhar','乘搭'],['mudar','轉線'],['sair','下車']],'three')}
    <div class="dest" role="group" aria-label="Destino">${METRO_TRIPS.map((t,i)=>`<button type="button" data-metro="${i}">${t.name}</button>`).join('')}</div>
    <div id="metroSteps" aria-live="polite"></div><button type="button" class="secondary" id="metroHide" data-act="metroHide"></button></div></section>`;
@@ -947,22 +947,22 @@ function sentence(){
 }
 
 /* ================= Metro ================= */
-const STATIONS={Escola:[70,90],Mercado:[200,90],'Praça Central':[330,90],Hospital:[460,90],Praia:[580,90],Museu:[330,28],Biblioteca:[330,170],Jardim:[330,250],Cinema:[130,250],'Estádio':[460,250],Cais:[580,250]};
+const STATIONS={Liceu:[70,90],Mercado:[200,90],'Praça Central':[330,90],Hospital:[460,90],Torre:[580,90],Museu:[330,28],Biblioteca:[330,170],Lago:[330,250],Cinema:[130,250],'Estádio':[460,250],Cais:[580,250]};
 const LINES=[['Linha Verde','#1b8a4a','M70 90H580'],['Linha Azul','#1d5fc4','M330 28V250'],['Linha Vermelha','#cf3f35','M130 250H580']];
 const METRO_TRIPS=[
- {name:'Hospital',via:['Escola','Hospital'],steps:[['Apanhe a Linha Verde na Escola.','在學校站乘搭綠線。'],['Saia no Hospital.','在醫院站下車。']]},
- {name:'Biblioteca',via:['Escola','Praça Central','Biblioteca'],steps:[['Apanhe a Linha Verde na Escola.','在學校站乘搭綠線。'],['Mude para a Linha Azul na Praça Central.','在 Praça Central 轉藍線。'],['Saia na Biblioteca.','在圖書館站下車。']]},
- {name:'Cais',via:['Escola','Praça Central','Jardim','Cais'],steps:[['Apanhe a Linha Verde na Escola.','在學校站乘搭綠線。'],['Mude para a Linha Azul na Praça Central.','在 Praça Central 轉藍線。'],['Mude para a Linha Vermelha no Jardim.','在花園站轉紅線。'],['Saia no Cais.','在碼頭站下車。']]}
+ {name:'Hospital',via:['Liceu','Hospital'],steps:[['Apanhe a Linha Verde no Liceu.','在 Liceu 站乘搭綠線。'],['Saia no Hospital.','在醫院站下車。']]},
+ {name:'Biblioteca',via:['Liceu','Praça Central','Biblioteca'],steps:[['Apanhe a Linha Verde no Liceu.','在 Liceu 站乘搭綠線。'],['Mude para a Linha Azul na Praça Central.','在 Praça Central 轉藍線。'],['Saia na Biblioteca.','在圖書館站下車。']]},
+ {name:'Cais',via:['Liceu','Praça Central','Lago','Cais'],steps:[['Apanhe a Linha Verde no Liceu.','在 Liceu 站乘搭綠線。'],['Mude para a Linha Azul na Praça Central.','在 Praça Central 轉藍線。'],['Mude para a Linha Vermelha no Lago.','在 Lago 站轉紅線。'],['Saia no Cais.','在碼頭站下車。']]}
 ];
 function metroSVG(trip){
  const way=trip?`<path d="M${trip.via.map(n=>STATIONS[n].join(' ')).join('L')}" class="metroway"/>`:'';
  const label=(n,[x,y])=>{
-  const above=['Escola','Mercado','Hospital','Praia'].indexOf(n)>-1,below=['Cinema','Estádio','Cais'].indexOf(n)>-1;
-  const at=above?[x,y-20,'middle']:below?[x,y+34,'middle']:n==='Praça Central'?[x-16,y+34,'end']:n==='Jardim'?[x-16,y+34,'end']:[x+18,y+7,'start'];
+  const above=['Liceu','Mercado','Hospital','Torre'].indexOf(n)>-1,below=['Cinema','Estádio','Cais'].indexOf(n)>-1;
+  const at=above?[x,y-20,'middle']:below?[x,y+34,'middle']:n==='Praça Central'?[x-16,y+34,'end']:n==='Lago'?[x-16,y+34,'end']:[x+18,y+7,'start'];
   return `<text class="metrotext" x="${at[0]}" y="${at[1]}" style="text-anchor:${at[2]}">${n}</text>`;
  };
- const dots=Object.keys(STATIONS).map(n=>{const [x,y]=STATIONS[n],swap=n==='Praça Central'||n==='Jardim';return `<circle cx="${x}" cy="${y}" r="${swap?13:8}" fill="#fff" stroke="#16304f" stroke-width="${swap?5:3}"/>${label(n,STATIONS[n])}`}).join('');
- return `<svg class="city" viewBox="0 0 640 340" role="img" aria-label="Mapa de metro inventado. Linha Verde: Escola, Mercado, Praça Central, Hospital, Praia. Linha Azul: Museu, Praça Central, Biblioteca, Jardim. Linha Vermelha: Cinema, Jardim, Estádio, Cais.">
+ const dots=Object.keys(STATIONS).map(n=>{const [x,y]=STATIONS[n],swap=n==='Praça Central'||n==='Lago';return `<circle cx="${x}" cy="${y}" r="${swap?13:8}" fill="#fff" stroke="#16304f" stroke-width="${swap?5:3}"/>${label(n,STATIONS[n])}`}).join('');
+ return `<svg class="city" viewBox="0 0 640 340" role="img" aria-label="Mapa de metro inventado. Linha Verde: Liceu, Mercado, Praça Central, Hospital, Torre. Linha Azul: Museu, Praça Central, Biblioteca, Lago. Linha Vermelha: Cinema, Lago, Estádio, Cais.">
  <rect width="640" height="340" fill="#fffdf4"/>${LINES.map(([,c,d])=>`<path d="${d}" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round"/>`).join('')}${way}${dots}
  ${LINES.map(([n,c],i)=>`<rect x="${36+i*205}" y="313" width="30" height="12" rx="6" fill="${c}"/><text class="metrotext key" x="${74+i*205}" y="326">${n}</text>`).join('')}</svg>`;
 }
@@ -971,7 +971,7 @@ function showMetro(){
  $('metroMap').innerHTML=metroSVG(hideMetro?null:trip);
  for(const b of $('stage').querySelectorAll('[data-metro]'))b.setAttribute('aria-pressed',String(Number(b.dataset.metro)===metroTo));
  const changes=trip.via.length-2;
- $('metroSteps').innerHTML=hideMetro?`<p class="ask">Como se vai da Escola até: <b>${trip.name}</b>? Digam em português!</p><p class="zh" lang="zh-Hant">用葡語說出路線！</p>`:`<ol class="metrosteps">${trip.steps.map(([pt,zh])=>`<li>${pt}<span class="zh" lang="zh-Hant">${zh}</span></li>`).join('')}</ol><p class="changes">Mudanças de linha: <b>${changes}</b></p>`;
+ $('metroSteps').innerHTML=hideMetro?`<p class="ask">Como se vai do Liceu até: <b>${trip.name}</b>? Digam em português!</p><p class="zh" lang="zh-Hant">用葡語說出路線！</p>`:`<ol class="metrosteps">${trip.steps.map(([pt,zh])=>`<li>${pt}<span class="zh" lang="zh-Hant">${zh}</span></li>`).join('')}</ol><p class="changes">Mudanças de linha: <b>${changes}</b></p>`;
  $('metroHide').textContent=hideMetro?'Mostrar as frases':'Esconder as frases';
  fit();
 }
