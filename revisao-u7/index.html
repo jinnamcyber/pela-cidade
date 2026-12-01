@@ -743,7 +743,7 @@ function mountFicha(s){
  root.addEventListener('click',e=>{
   const el=e.target.closest('[data-k]');if(!el)return;
   const k=el.getAttribute('data-follow')||el.getAttribute('data-k');
-  shown.has(k)?shown.delete(k):shown.add(k);paint();zoomFicha();
+  shown.has(k)?shown.delete(k):shown.add(k);paint();
  });
  paint();
  /* reading-only parts have nothing to reveal */
@@ -751,15 +751,23 @@ function mountFicha(s){
  for(const b of $('stage').querySelectorAll('[data-act^=reveal],[data-act=hideAll]'))b.hidden=nothing;
  for(const img of root.querySelectorAll('img'))img.onload=zoomFicha;
 }
-/* An exercise fills the board; a whole page takes the width and scrolls. */
+/* An exercise fills the board; a whole page takes the width and scrolls.
+   The size is measured with every answer filled in, so nothing moves when one is revealed.
+   Measuring resets the zoom, so the scroll position is put back afterwards. */
 function zoomFicha(){
  const root=sheetRoot();if(!root)return;
  const box=root.querySelector('.zoombox,.pagebox'),wrap=$('stage').querySelector('.sheetwrap'),page=box.classList.contains('pagebox');
- box.style.zoom=1;
- const wide=box.offsetWidth,high=box.offsetHeight;
- if(!board.matches){box.style.zoom=Math.min(1,($('stage').clientWidth-26)/wide);return}
+ const at=[wrap.scrollTop,$('stage').scrollTop,window.pageXOffset,window.pageYOffset];
+ box.style.zoom=1;box.style.minHeight='';
+ const spaces=Array.from(root.querySelectorAll('[data-k]')),now=spaces.map(el=>el.innerHTML);
+ const fill=answered=>{for(const el of spaces){const k=el.getAttribute('data-k');el.innerHTML=(answered?ANSWER:BLANK)[k];el.classList.toggle('on',answered)}return Math.ceil(box.getBoundingClientRect().height)};
+ /* some empty lines are a little taller than filled ones: keep room for the taller of the two */
+ const high=Math.max(fill(false),fill(true))+1,wide=box.offsetWidth;
+ spaces.forEach((el,n)=>{el.innerHTML=now[n]});paint();
+ if(!page)box.style.minHeight=high+'px';
  const across=(wrap.clientWidth-8)/wide,down=(wrap.clientHeight-8)/high;
- box.style.zoom=page?Math.min(across*.98,2.4):Math.min(across,down,3.6);
+ box.style.zoom=!board.matches?Math.min(1,($('stage').clientWidth-26)/wide):page?Math.min(across*.98,2.4):Math.min(across,down,3.6);
+ wrap.scrollTop=at[0];$('stage').scrollTop=at[1];window.scrollTo(at[2],at[3]);
 }
 function paperChip(){
  const chip=$('paper');
@@ -1191,9 +1199,9 @@ const acts={
  forward:()=>step(1),
  toFicha:()=>go(view,screens(view).findIndex(s=>s.type==='ficha')),
  nextTopic:()=>go(view+1,0),
- revealNext:()=>{const next=slotsShown().find(el=>!el.classList.contains('on')&&!el.hasAttribute('data-follow'));if(next){shown.add(next.getAttribute('data-k'));paint();zoomFicha();if(screen().type==='sheet')next.scrollIntoView({block:'nearest'})}},
- revealAll:()=>{for(const el of slotsShown())shown.add(el.getAttribute('data-follow')||el.getAttribute('data-k'));paint();zoomFicha()},
- hideAll:()=>{for(const el of slotsShown())shown.delete(el.getAttribute('data-follow')||el.getAttribute('data-k'));paint();zoomFicha()},
+ revealNext:()=>{const next=slotsShown().find(el=>!el.classList.contains('on')&&!el.hasAttribute('data-follow'));if(next){shown.add(next.getAttribute('data-k'));paint();if(screen().type==='sheet')next.scrollIntoView({block:'nearest'})}},
+ revealAll:()=>{for(const el of slotsShown())shown.add(el.getAttribute('data-follow')||el.getAttribute('data-k'));paint()},
+ hideAll:()=>{for(const el of slotsShown())shown.delete(el.getAttribute('data-follow')||el.getAttribute('data-k'));paint()},
  wholePage:()=>{backTo=[view,places[view]];go('ficha',SHEET_PAGE[screen().ex]-1)},
  backToLesson:()=>{const [v,i]=backTo;backTo=null;go(v,i)},
  practise:()=>go(view,screens(view).findIndex(s=>s.type==='question')),
